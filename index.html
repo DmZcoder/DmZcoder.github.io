@@ -1148,7 +1148,85 @@
         transform: none;
       }
     }
-  </style>
+
+    .reconciliation-diagram,
+    .hrms-diagram {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #075b3c, #063d2d);
+      color: #fff;
+    }
+    .diagram-heading {
+      margin-bottom: 12px;
+      color: #fff;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .reconciliation-diagram svg,
+    .hrms-diagram svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .demo-reference {
+      position: relative;
+      z-index: 1;
+      margin-top: 14px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+
+    .project-card--added { min-width: 0; }
+    .project-card-added-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 13px;
+      position: relative;
+      z-index: 1;
+    }
+    .project-card-added-content h3,
+    .project-card-added-content p { margin: 0; }
+    .project-card-added-content p { line-height: 1.75; }
+    .project-category {
+      color: #76d6a0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+    }
+    .project-visibility {
+      margin-top: auto;
+      padding-top: 12px;
+      color: var(--muted, #aab5ad);
+      font-size: 12px;
+    }
+    .project-card-link {
+      display: inline-block;
+      margin-top: auto;
+      padding-top: 12px;
+      color: #76d6a0;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .project-card-link:hover { text-decoration: underline; }
+    .project-card:has(.reconciliation-diagram),
+    .project-card:has(.hrms-diagram) {
+      grid-column: 1 / -1;
+    }
+
+</style>
 </head>
 
 <body>
@@ -1503,15 +1581,6 @@
               <span>SQLite</span>
             </div>
 
-            <a
-              class="project-link"
-              href="https://github.com/WasiaL007/Wasi-AL-Enterprise-HRMS"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View project →
-            </a>
-
           </article>
 
           <article class="project-card reveal">
@@ -1581,6 +1650,257 @@
             </a>
 
           </article>
+
+          <!-- ADC / BANK RECONCILIATION -->
+          <article class="project-card reveal">
+            <div class="project-icon">🏦</div>
+            <span class="project-status">Banking Technology</span>
+            <h3>ADC Reconciliation Platform</h3>
+            <p>
+              A transaction reconciliation concept for a fictional bank,
+              ERB Bank. It compares internal debit and credit records with
+              third-party transaction and settlement information to identify
+              missing entries, mismatches and unresolved disputes.
+            </p>
+            <div class="technology-list">
+              <span>ADC</span><span>Reconciliation</span>
+              <span>Transaction Matching</span><span>Audit</span>
+            </div>
+            <div class="reconciliation-diagram">
+              <div class="diagram-heading">ERB BANK · RECONCILIATION WORKFLOW</div>
+              <svg viewBox="0 0 720 650" role="img"
+                   aria-label="ADC transaction sources flow through reconciliation engine and database to maker checker authorizer and audit reports">
+                <defs>
+                  <marker id="rec-arrow" markerWidth="9" markerHeight="9"
+                          refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#ffffff"/>
+                  </marker>
+                </defs>
+                <g fill="none" stroke="#ffffff" stroke-width="2"
+                   marker-end="url(#rec-arrow)">
+                  <path d="M360 55 V83"/>
+                  <path d="M360 220 V251"/>
+                  <path d="M360 318 V349"/>
+                  <path d="M360 416 V448"/>
+                  <path d="M90 448 H630"/>
+                  <path d="M90 448 V478 M270 448 V478 M450 448 V478 M630 448 V478"/>
+                </g>
+                <g fill="#ffffff" font-family="Arial,sans-serif"
+                   text-anchor="middle">
+                  <rect x="190" y="12" width="340" height="43" rx="9"
+                        fill="#ffffff" fill-opacity=".12" stroke="#ffffff" stroke-width="2"/>
+                  <text x="360" y="39" font-size="19" font-weight="bold" fill="#ffffff">
+                    ADC Reconciliation Platform
+                  </text>
+                  <text x="360" y="76" font-size="14" fill="#ffffff">TRANSACTION SOURCES</text>
+                </g>
+                <g font-family="Arial,sans-serif" text-anchor="middle"
+                   font-size="15" fill="#ffffff" stroke="#ffffff" stroke-width="1.5">
+                  <rect x="12" y="94" width="220" height="54" rx="7" fill="#ffffff" fill-opacity=".12"/>
+                  <rect x="250" y="94" width="220" height="54" rx="7" fill="#ffffff" fill-opacity=".12"/>
+                  <rect x="488" y="94" width="220" height="54" rx="7" fill="#ffffff" fill-opacity=".12"/>
+                  <rect x="12" y="160" width="220" height="54" rx="7" fill="#ffffff" fill-opacity=".12"/>
+                  <rect x="250" y="160" width="220" height="54" rx="7" fill="#ffffff" fill-opacity=".12"/>
+                  <rect x="488" y="160" width="220" height="54" rx="7" fill="#ffffff" fill-opacity=".12"/>
+                  <g stroke="none">
+                    <text x="122" y="126">SSL / E-Commerce</text>
+                    <text x="360" y="126">Cards / Visa / MC</text>
+                    <text x="598" y="126">bKash / Fintech</text>
+                    <text x="122" y="192">ATM</text>
+                    <text x="360" y="192">Utility Bills</text>
+                    <text x="598" y="192">Bangla QR</text>
+                  </g>
+                </g>
+                <g font-family="Arial,sans-serif" text-anchor="middle" fill="#ffffff">
+                  <rect x="175" y="251" width="370" height="67" rx="10"
+                        fill="#ffffff" fill-opacity=".17" stroke="#ffffff" stroke-width="2"/>
+                  <text x="360" y="279" font-size="20" font-weight="bold">Reconciliation Engine</text>
+                  <text x="360" y="301" font-size="13">Matching · Difference Detection · Settlement Check</text>
+                  <rect x="210" y="349" width="300" height="67" rx="10"
+                        fill="#ffffff" fill-opacity=".17" stroke="#ffffff" stroke-width="2"/>
+                  <text x="360" y="378" font-size="19" font-weight="bold">Central MySQL Database</text>
+                  <text x="360" y="399" font-size="13">Transaction & Reconciliation Records</text>
+                </g>
+                <g font-family="Arial,sans-serif" text-anchor="middle" fill="#ffffff">
+                  <rect x="12" y="478" width="156" height="67" rx="8"
+                        fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-width="2"/>
+                  <rect x="192" y="478" width="156" height="67" rx="8"
+                        fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-width="2"/>
+                  <rect x="372" y="478" width="156" height="67" rx="8"
+                        fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-width="2"/>
+                  <rect x="552" y="478" width="156" height="67" rx="8"
+                        fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-width="2"/>
+                  <text x="90" y="518" font-size="18" font-weight="bold">Maker</text>
+                  <text x="270" y="518" font-size="18" font-weight="bold">Checker</text>
+                  <text x="450" y="518" font-size="18" font-weight="bold">Authorizer</text>
+                  <text x="630" y="507" font-size="15" font-weight="bold">Audit &amp;</text>
+                  <text x="630" y="527" font-size="15" font-weight="bold">Dispute Reports</text>
+                  <text x="360" y="600" font-size="14" opacity=".9">
+                    Traceable · Controlled · Auditable
+                  </text>
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- ENTERPRISE HRMS -->
+          <article class="project-card reveal">
+            <div class="project-icon">👥</div>
+            <span class="project-status">Enterprise Management</span>
+            <h3>Enterprise HRMS Architecture</h3>
+            <p>
+              An enterprise HR management concept for a fictional banking
+              organization. It connects office hierarchy, employee records,
+              HR operations, payroll and management reporting through a
+              centralized, role-based platform.
+            </p>
+            <div class="technology-list">
+              <span>HR Management</span><span>Employee Master</span>
+              <span>Payroll</span><span>Office Hierarchy</span>
+            </div>
+            <div class="hrms-diagram">
+              <div class="diagram-heading">ERB BANK · HRMS SYSTEM WORKFLOW</div>
+              <svg viewBox="0 0 720 610" role="img"
+                   aria-label="HRMS architecture showing organization hierarchy, employee master, HR operations, payroll and reporting">
+                <defs>
+                  <marker id="hr-arrow" markerWidth="9" markerHeight="9"
+                          refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#ffffff"/>
+                  </marker>
+                </defs>
+                <g stroke="#ffffff" stroke-width="2" fill="none"
+                   marker-end="url(#hr-arrow)">
+                  <path d="M360 82 V116"/>
+                  <path d="M360 178 V210"/>
+                  <path d="M360 280 V312"/>
+                  <path d="M360 382 V414"/>
+                  <path d="M360 484 V515"/>
+                </g>
+                <g font-family="Arial,sans-serif" text-anchor="middle" fill="#ffffff">
+                  <rect x="160" y="15" width="400" height="67" rx="10"
+                        fill="#ffffff" fill-opacity=".16" stroke="#ffffff" stroke-width="2"/>
+                  <text x="360" y="43" font-size="20" font-weight="bold">Organization Structure</text>
+                  <text x="360" y="65" font-size="14">Head Office · Divisions · Regional Offices · Branches</text>
+
+                  <rect x="160" y="116" width="400" height="62" rx="10"
+                        fill="#ffffff" fill-opacity=".13" stroke="#ffffff" stroke-width="2"/>
+                  <text x="360" y="153" font-size="20" font-weight="bold">Employee Master Database</text>
+
+                  <rect x="160" y="210" width="400" height="70" rx="10"
+                        fill="#ffffff" fill-opacity=".13" stroke="#ffffff" stroke-width="2"/>
+                  <text x="360" y="239" font-size="20" font-weight="bold">HR &amp; Administration</text>
+                  <text x="360" y="261" font-size="14">Service Records · Leave · Attendance · Training</text>
+
+                  <rect x="160" y="312" width="400" height="70" rx="10"
+                        fill="#ffffff" fill-opacity=".13" stroke="#ffffff" stroke-width="2"/>
+                  <text x="360" y="341" font-size="20" font-weight="bold">Payroll &amp; Pay Scale</text>
+                  <text x="360" y="363" font-size="14">Salary Processing · Fixation · Allowances</text>
+
+                  <rect x="160" y="414" width="400" height="70" rx="10"
+                        fill="#ffffff" fill-opacity=".13" stroke="#ffffff" stroke-width="2"/>
+                  <text x="360" y="443" font-size="20" font-weight="bold">Reports &amp; Audit</text>
+                  <text x="360" y="465" font-size="14">Management Reports · Activity Logs · Analytics</text>
+
+                  <rect x="160" y="515" width="400" height="62" rx="10"
+                        fill="#ffffff" fill-opacity=".16" stroke="#ffffff" stroke-width="2"/>
+                  <text x="360" y="552" font-size="19" font-weight="bold">Role-Based Access &amp; Security</text>
+                  <text x="360" y="600" font-size="13" opacity=".9">Centralized · Structured · Accountable</text>
+                </g>
+              </svg>
+            </div>
+            <p class="demo-reference">Demo reference: WasiALHrmsDemo.com</p>
+          </article>
+<article class="project-card reveal project-card--added">
+  <div class="project-card-added-content">
+    <span class="project-category">BUSINESS MANAGEMENT</span>
+    <h3>WASI-AL Restaurant ERP</h3>
+    <p>Restaurant operations, orders, inventory, billing and business reporting.</p>
+    <span class="project-visibility">Private project</span>
+  </div>
+</article>
+
+<article class="project-card reveal project-card--added">
+  <div class="project-card-added-content">
+    <span class="project-category">AUTOMATION</span>
+    <h3>WASI-AL Social Automation</h3>
+    <p>A platform for organizing social media tasks and automating repetitive workflows.</p>
+    <span class="project-visibility">Private project</span>
+  </div>
+</article>
+
+<article class="project-card reveal project-card--added">
+  <div class="project-card-added-content">
+    <span class="project-category">WORKFLOW AUTOMATION</span>
+    <h3>WASI-AL n8n Automation</h3>
+    <p>Workflow automation connecting services, processing data and coordinating repeatable tasks.</p>
+    <span class="project-visibility">Private project</span>
+  </div>
+</article>
+
+<article class="project-card reveal project-card--added">
+  <div class="project-card-added-content">
+    <span class="project-category">PUBLIC CALCULATOR</span>
+    <h3>National 9th Pay Scale 2026</h3>
+    <p>An interactive calculator for exploring grade-based basic pay and phased implementation.</p>
+    <a class="project-card-link" href="https://github.com/WasiaL007/National-9th-Pay-Scale--2026" target="_blank" rel="noopener noreferrer">View public repository ↗</a>
+  </div>
+</article>
+
+<article class="project-card reveal project-card--added">
+  <div class="project-card-added-content">
+    <span class="project-category">MAP & LOCATION</span>
+    <h3>Explore Map</h3>
+    <p>A map-based project for exploring locations and geographic information.</p>
+
+  </div>
+</article>
+<article class="project-card reveal project-card--added">
+  <div class="project-card-added-content">
+    <span class="project-category">KEYBOARD</span>
+    <h3>Orbit Keyboard</h3>
+    <p>A keyboard project exploring an alternative typing experience and a streamlined mobile interface.</p>
+    <a class="project-card-link" href="https://github.com/DmZcoder/Orbit-keyboard" target="_blank" rel="noopener noreferrer">View public repository ↗</a>
+  </div>
+</article>
+
+<article class="project-card reveal project-card--added">
+  <div class="project-card-added-content">
+    <span class="project-category">AUDIO & ANDROID</span>
+    <h3>WasiAL YouTube Music Patching Lab</h3>
+    <p>A technical lab for exploring YouTube Music patching workflows and Android customization.</p>
+
+  </div>
+</article>
+
+<article class="project-card reveal project-card--added">
+  <div class="project-card-added-content">
+    <span class="project-category">E-COMMERCE</span>
+    <h3>E-Commerce Website Creator</h3>
+    <p>A website project for presenting products and building an accessible online shopping experience.</p>
+    <a class="project-card-link" href="https://github.com/DmZcoder/Tiasha-s-Collection" target="_blank" rel="noopener noreferrer">View public repository ↗</a>
+  </div>
+</article>
+
+<article class="project-card reveal project-card--added">
+  <div class="project-card-added-content">
+    <span class="project-category">WEB APPLICATION</span>
+    <h3>WASI-AL Neon Links</h3>
+    <p>A neon-inspired link page bringing important online destinations together.</p>
+    <a class="project-card-link" href="https://wasial.pages.dev/" target="_blank" rel="noopener noreferrer">Visit live website ↗</a>
+  </div>
+</article>
+
+<article class="project-card reveal project-card--added">
+  <div class="project-card-added-content">
+    <span class="project-category">PERSONAL WEBSITE</span>
+    <h3>WASI-AL Personal Site</h3>
+    <p>A personal website for presenting projects, information and development work.</p>
+    <a class="project-card-link" href="https://wasial.netlify.app/" target="_blank" rel="noopener noreferrer">Visit live website ↗</a>
+  </div>
+</article>
+
+
+
 
         </div>
       </div>
